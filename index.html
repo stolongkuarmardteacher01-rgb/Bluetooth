@@ -1,1038 +1,723 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ผังการแข่งขันหุ่นยนต์ 54 ทีม - Tournament Manager</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Kanit & Chakra Petch for Esports Thai vibe -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
+  <title>RoboBracket 32 — ผังการแข่งขันหุ่นยนต์ 32 ทีม (Dark Tech / Esports)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Kanit', 'sans-serif'],
-            display: ['Chakra Petch', 'Kanit', 'sans-serif'],
+            sans: ['Inter', 'Noto Sans Thai', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             navy: {
-              950: '#040814',
-              900: '#070f24',
-              800: '#0c1836',
-              700: '#13244d',
+              950: '#040a18',
+              900: '#071226',
+              800: '#0c1c3a',
+              700: '#132952',
             },
-            cyber: {
+            neon: {
               cyan: '#00f0ff',
-              cyanDim: '#0891b2',
-              orange: '#ff7a00',
-              orangeDim: '#c2410c',
+              orange: '#ff6b00',
             }
           }
         }
       }
     };
   </script>
-
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap');
     body {
-      background-color: #040814;
+      background-color: #040a18;
       background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(255, 122, 0, 0.07) 0%, transparent 40%),
-        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-      color: #e2e8f0;
+        radial-gradient(circle at 12% 8%, rgba(0, 240, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 107, 0, 0.13), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(0, 240, 255, 0.08), transparent 40%),
+        linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+      color: #e6f1ff;
     }
-
-    .glow-cyan {
-      box-shadow: 0 0 15px rgba(0, 240, 255, 0.25), inset 0 0 8px rgba(0, 240, 255, 0.1);
+    .border-glow-cyan {
+      border: 1.5px solid rgba(0, 240, 255, 0.6);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.16), inset 0 0 12px rgba(0, 240, 255, 0.04);
     }
-    .glow-orange {
-      box-shadow: 0 0 15px rgba(255, 122, 0, 0.25), inset 0 0 8px rgba(255, 122, 0, 0.1);
+    .border-glow-orange {
+      border: 1.5px solid rgba(255, 107, 0, 0.7);
+      box-shadow: 0 0 18px rgba(255, 107, 0, 0.16), inset 0 0 12px rgba(255, 107, 0, 0.04);
     }
-    .text-glow-cyan {
-      text-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+    .text-glow-cyan { text-shadow: 0 0 14px rgba(0, 240, 255, 0.55); }
+    .text-glow-orange { text-shadow: 0 0 14px rgba(255, 107, 0, 0.55); }
+    .esports-btn-cyan {
+      background: linear-gradient(135deg, #00f0ff 0%, #0ea5e9 100%);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.35);
     }
-    .text-glow-orange {
-      text-shadow: 0 0 12px rgba(255, 122, 0, 0.6);
+    .esports-btn-orange {
+      background: linear-gradient(135deg, #ff7b1c 0%, #ff5500 100%);
+      box-shadow: 0 0 14px rgba(255, 107, 0, 0.38);
     }
-
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
+    .qual-badge {
+      background: linear-gradient(90deg, rgba(0, 240, 255, 0.2), rgba(14, 165, 233, 0.15));
+      border: 1px solid rgba(0, 240, 255, 0.6);
+      color: #00f0ff;
     }
-    ::-webkit-scrollbar-track {
-      background: #070f24;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #1e3a8a;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #00f0ff;
-    }
-
-    /* Print Styling */
-    @media print {
-      body {
-        background: #ffffff !important;
-        color: #000000 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-panel {
-        border: 1px solid #cbd5e1 !important;
-        background: #f8fafc !important;
-        color: #0f172a !important;
-        box-shadow: none !important;
-      }
-    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #071226; }
+    ::-webkit-scrollbar-thumb { background: #1e3a6e; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #00f0ff; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans antialiased">
+<body class="min-h-screen font-sans antialiased selection:bg-cyan-400/30 selection:text-cyan-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
-    <div id="toast-content" class="px-5 py-3 rounded-xl border font-medium shadow-2xl flex items-center gap-2.5 bg-navy-800/95 backdrop-blur">
-      <span id="toast-icon">✅</span>
-      <span id="toast-message">บันทึกข้อมูลเรียบร้อย</span>
-    </div>
-  </div>
-
-  <!-- Custom Confirm Modal (no window.confirm) -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4 no-print">
-    <div class="bg-navy-800 border border-cyan-500/40 rounded-2xl max-w-md w-full p-6 glow-cyan">
-      <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
-        <span class="text-cyber-orange">⚠️</span> <span id="confirm-title">ยืนยันการดำเนินการ</span>
-      </h3>
-      <p id="confirm-desc" class="text-slate-300 text-sm mb-6 leading-relaxed"></p>
-      <div class="flex justify-end gap-3">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-700 hover:bg-slate-600 text-white text-sm font-medium transition">
-          ยกเลิก
-        </button>
-        <button id="confirm-ok-btn" class="px-5 py-2 rounded-xl bg-cyber-orange hover:bg-orange-500 text-white text-sm font-semibold transition shadow-lg">
-          ยืนยัน
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Header -->
-  <header class="border-b border-cyan-500/20 bg-navy-900/80 backdrop-blur-md sticky top-0 z-40 no-print">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 flex items-center justify-center glow-cyan shrink-0">
-          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-          </svg>
+    <!-- Header -->
+    <header class="bg-navy-900/90 backdrop-blur border-glow-cyan rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-xl bg-navy-950 border-glow-orange flex items-center justify-center shrink-0">
+          <span class="font-mono font-extrabold text-lg text-neon-orange text-glow-orange">32</span>
         </div>
         <div>
-          <h1 class="text-xl sm:text-2xl font-display font-bold tracking-wide text-white text-glow-cyan">
-            ผังการแข่งขันหุ่นยนต์ 54 ทีม
+          <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white flex items-center gap-2 flex-wrap">
+            ผังการแข่งขันหุ่นยนต์ 32 ทีม
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/15 text-neon-cyan border border-cyan-400/50 tracking-widest">ESPORTS</span>
           </h1>
-          <p class="text-xs sm:text-sm text-cyan-300/80">
-            ระบบจัดการแข่งขันอัตโนมัติ • รอบแบ่งกลุ่ม (14 สาย) → Play-off (8 สาย) → รอบน็อกเอาต์ 32 ทีม
-          </p>
+          <p class="text-xs sm:text-sm text-slate-300/80">แบ่งสายละ 4 ทีม • คัดเข้ารอบสายละ 2 ทีม • ซิงค์อัตโนมัติครบ 4 ขั้นตอน (32 → 16 → 8 → 4 ทีมสุดท้าย)</p>
         </div>
       </div>
 
+      <!-- Global Actions -->
       <div class="flex flex-wrap items-center gap-2">
-        <button onclick="printSummary()" class="px-3.5 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 border border-cyan-500/30 text-cyan-200 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-          พิมพ์ / ส่งออก
+        <button id="btnSimAll" class="esports-btn-orange px-3.5 py-2 rounded-xl text-xs font-extrabold text-white hover:brightness-110 transition">
+          ⚡ จำลองผลครบทั้ง 4 ขั้นตอน
         </button>
-        <button onclick="confirmResetAll()" class="px-3.5 py-2 rounded-xl bg-red-950/60 hover:bg-red-900/70 border border-red-500/40 text-red-300 text-xs sm:text-sm font-medium flex items-center gap-1.5 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          รีเซ็ตข้อมูล
+        <button id="btnEditAllTeams" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-800 hover:bg-navy-700 text-neon-cyan border border-cyan-400/50 transition">
+          ✎ จัดการชื่อ 32 ทีม
+        </button>
+        <button id="btnResetScores" class="px-3 py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-300 hover:text-rose-300 border border-slate-600/60 transition">
+          ↺ ล้างผลแข่ง
+        </button>
+      </div>
+    </header>
+
+    <!-- Stage Navigation Bar (4 Steps) -->
+    <nav class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" aria-label="ขั้นตอนการแข่งขัน">
+      <button data-stage="1" class="stage-btn text-left rounded-2xl p-3 sm:p-3.5 border-glow-cyan bg-navy-800/90 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-neon-cyan">STEP 1</span>
+          <span class="text-[11px] font-mono text-slate-300" id="statusS1">0/8 สาย</span>
+        </div>
+        <div class="text-sm sm:text-base font-bold text-white mt-0.5">รอบ 32 ทีม (สาย A–H)</div>
+        <div class="text-[11px] text-slate-400">8 สาย × 4 ทีม → คัด 16 ทีม</div>
+      </button>
+
+      <button data-stage="2" class="stage-btn text-left rounded-2xl p-3 sm:p-3.5 border border-cyan-400/30 bg-navy-900/80 hover:bg-navy-800/70 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-cyan-300/80">STEP 2</span>
+          <span class="text-[11px] font-mono text-slate-400" id="statusS2">0/4 สาย</span>
+        </div>
+        <div class="text-sm sm:text-base font-bold text-white mt-0.5">รอบ 16 ทีม (สาย I–L)</div>
+        <div class="text-[11px] text-slate-400">4 สาย × 4 ทีม → คัด 8 ทีม</div>
+      </button>
+
+      <button data-stage="3" class="stage-btn text-left rounded-2xl p-3 sm:p-3.5 border border-cyan-400/30 bg-navy-900/80 hover:bg-navy-800/70 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-orange-300/90">STEP 3</span>
+          <span class="text-[11px] font-mono text-slate-400" id="statusS3">0/2 สาย</span>
+        </div>
+        <div class="text-sm sm:text-base font-bold text-white mt-0.5">รอบ 8 ทีม (สาย M–N)</div>
+        <div class="text-[11px] text-slate-400">2 สาย × 4 ทีม → คัด 4 ทีม</div>
+      </button>
+
+      <button data-stage="4" class="stage-btn text-left rounded-2xl p-3 sm:p-3.5 border border-orange-400/35 bg-navy-900/80 hover:bg-navy-800/70 transition">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-mono uppercase tracking-widest text-neon-orange">STEP 4</span>
+          <span class="text-[11px] font-mono text-slate-400" id="statusS4">รอผล</span>
+        </div>
+        <div class="text-sm sm:text-base font-bold text-white mt-0.5">รอบชิง 4 ทีมสุดท้าย</div>
+        <div class="text-[11px] text-slate-400">จัดอันดับแชมป์ 1 – 4</div>
+      </button>
+    </nav>
+
+    <!-- Stage Header Control -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-navy-900/80 border border-cyan-400/30 rounded-2xl px-4 py-3">
+      <div>
+        <h2 id="stageHeading" class="text-base sm:text-lg font-extrabold text-neon-cyan text-glow-cyan">ขั้นตอนที่ 1: รอบ 32 ทีม (สาย A–H)</h2>
+        <p id="stageSubheading" class="text-xs text-slate-300/80">คลิกปุ่ม <strong>"เข้ารอบ"</strong> หรือกรอกคะแนนเพื่อคัด 2 ทีมที่ดีที่สุดของแต่ละสายขึ้นรอบถัดไปอัตโนมัติ</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnSimStage" class="esports-btn-cyan px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-navy-950 hover:brightness-110 transition">
+          ▶ จำลองผลรอบนี้
         </button>
       </div>
     </div>
 
-    <!-- Status Pipeline Bar -->
-    <div class="bg-navy-950/80 border-t border-cyan-500/10 py-2.5 px-4 overflow-x-auto">
-      <div class="max-w-7xl mx-auto flex items-center justify-between gap-2 min-w-max text-xs">
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-navy-800 border border-slate-700">
-          <span class="text-slate-400">ทีมทั้งหมด:</span>
-          <span class="font-display font-bold text-white text-sm" id="stat-total">54</span>
+    <!-- Bracket / Groups Container -->
+    <main id="stageContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+    </main>
+
+    <!-- Podium Preview (shown on Stage 4 or when complete) -->
+    <section id="podiumSection" class="hidden bg-navy-900/90 border-glow-orange rounded-2xl p-5 space-y-4">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-widest text-neon-orange">FINAL FOUR STANDINGS</span>
+          <h3 class="text-lg sm:text-xl font-extrabold text-white">🏆 4 ทีมสุดท้ายที่เข้ารอบชิงชนะเลิศ</h3>
         </div>
-        <span class="text-slate-600">➜</span>
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-950/40 border border-cyan-500/40">
-          <span class="text-cyan-300">เข้ารอบอัตโนมัติ (1–2):</span>
-          <span class="font-display font-bold text-cyber-cyan text-sm" id="stat-auto">0 / 28</span>
+      </div>
+      <div id="podiumGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <footer class="text-center text-[11px] text-slate-500 py-2">
+      บันทึกข้อมูลลง localStorage อัตโนมัติ • แก้ไขชื่อทีมหรือผลการแข่งขันแล้วระบบจะซิงค์ไปยังรอบถัดไปทันที
+    </footer>
+  </div>
+
+  <!-- Bulk Edit 32 Teams Modal -->
+  <div id="editTeamsModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-navy-900 border-glow-cyan rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between p-4 sm:p-5 border-b border-cyan-400/30">
+        <div>
+          <h3 class="text-lg font-bold text-white">จัดการชื่อ & จัดตำแหน่งทีมแต่ละสาย (32 ทีม)</h3>
+          <p class="text-xs text-slate-400">แนบไฟล์รายชื่อ (.csv / .txt / .json) แก้ไขชื่อ หรือเปลี่ยนสาย (A–H) และลำดับ (1–4) ได้</p>
         </div>
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-orange-950/40 border border-orange-500/40">
-          <span class="text-orange-300">Play-off (3–4):</span>
-          <span class="font-display font-bold text-cyber-orange text-sm" id="stat-po-pool">0 / 26</span>
-        </div>
-        <span class="text-slate-600">➜</span>
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-orange-950/40 border border-orange-500/40">
-          <span class="text-orange-300">แชมป์ PO / ชิงตั๋ว:</span>
-          <span class="font-display font-bold text-cyber-orange text-sm" id="stat-po-8">0 / 8</span>
-          <span class="text-slate-500">→</span>
-          <span class="font-display font-bold text-cyber-cyan text-sm" id="stat-po-4">0 / 4</span>
-        </div>
-        <span class="text-slate-600">➜</span>
-        <div class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-cyan-950/50 border border-cyber-cyan/50 glow-cyan">
-          <span class="text-cyan-200">รอบน็อกเอาต์ 32 ทีม:</span>
-          <span class="font-display font-bold text-white text-sm" id="stat-ko-ready">0 / 32</span>
+        <button id="closeEditModal" class="text-slate-400 hover:text-neon-cyan text-2xl leading-none">&times;</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 px-4 sm:px-5 pt-3">
+        <label class="cursor-pointer px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500/20 hover:bg-cyan-500/30 text-neon-cyan border border-cyan-400/50 transition">
+          📎 แนบไฟล์รายชื่อ (.csv / .txt / .json)
+          <input id="inputImportTeams" type="file" accept=".csv,.txt,.json" class="hidden" />
+        </label>
+        <button id="btnShuffleGroups" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-500/20 hover:bg-orange-500/30 text-neon-orange border border-orange-400/50 transition">
+          🔀 สุ่มจับสลากจัดสาย
+        </button>
+        <button id="btnExportBackup" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-200 border border-slate-600/60 transition">
+          ↓ สำรองข้อมูล JSON
+        </button>
+      </div>
+      <div id="editTeamsList" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+      </div>
+      <div class="flex items-center justify-between gap-2 p-4 sm:p-5 border-t border-cyan-400/30">
+        <button id="btnRestoreDefaultNames" class="px-3 py-2 rounded-xl text-xs font-semibold bg-navy-800 hover:bg-navy-700 text-slate-300">
+          คืนค่าชื่อเริ่มต้น
+        </button>
+        <div class="flex gap-2">
+          <button id="cancelEditModal" class="px-4 py-2 rounded-xl text-xs font-semibold bg-navy-800 text-slate-300 hover:bg-navy-700">ยกเลิก</button>
+          <button id="saveEditTeams" class="esports-btn-orange px-4 py-2 rounded-xl text-xs font-extrabold text-white">บันทึกชื่อทั้งหมด</button>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- Navigation Tabs -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-2 flex gap-2 overflow-x-auto">
-      <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-x transition whitespace-nowrap flex items-center gap-2">
-        <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-display">1</span>
-        จัดการรายชื่อทีม (54)
-      </button>
-      <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-x transition whitespace-nowrap flex items-center gap-2">
-        <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-display">2</span>
-        รอบแบ่งกลุ่ม (14 สาย)
-      </button>
-      <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-x transition whitespace-nowrap flex items-center gap-2">
-        <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-display">3</span>
-        รอบ Play-off (26 → 8 → 4)
-      </button>
-      <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-x transition whitespace-nowrap flex items-center gap-2">
-        <span class="w-5 h-5 rounded-full text-xs flex items-center justify-center font-display">4</span>
-        รอบน็อกเอาต์ (32 ทีม)
-      </button>
-    </div>
-  </header>
-
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
-
-    <!-- TAB 1: MANAGE 54 TEAMS -->
-    <section id="tab-1" class="tab-panel space-y-6">
-      <div class="bg-navy-800/80 border border-cyan-500/30 rounded-2xl p-5 sm:p-6 glow-cyan">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
-          <div>
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-cyber-cyan">01.</span> จัดการรายชื่อทีมทั้งหมด (54 ทีม)
-            </h2>
-            <p class="text-sm text-slate-400 mt-1">แก้ไขชื่อทีมได้โดยตรง หรือวางรายชื่อทีละหลายบรรทัด ข้อมูลจะถูกบันทึกอัตโนมัติในเบราว์เซอร์</p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="toggleBulkPaste()" class="px-4 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 border border-cyan-500/40 text-cyan-300 text-sm font-medium transition">
-              📋 วางรายชื่อหลายบรรทัด
-            </button>
-            <button onclick="randomizeGroups()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-sm font-semibold shadow-lg transition flex items-center gap-1.5">
-              🎲 สุ่มจัดสายรอบแรก (14 สาย)
-            </button>
-            <button onclick="switchTab(2)" class="px-4 py-2 rounded-xl bg-cyber-orange hover:bg-orange-500 text-white text-sm font-semibold transition">
-              ไปรอบแบ่งกลุ่ม ➜
-            </button>
-          </div>
-        </div>
-
-        <!-- Bulk Paste Panel -->
-        <div id="bulk-paste-panel" class="hidden mb-6 p-4 rounded-xl bg-navy-950 border border-cyan-500/30">
-          <label class="block text-sm text-cyan-300 font-medium mb-2">วางรายชื่อทีม (1 บรรทัด ต่อ 1 ทีม สูงสุด 54 ทีม):</label>
-          <textarea id="bulk-paste-textarea" rows="6" placeholder="Team Alpha&#10;Team Beta&#10;Robo Warriors&#10;..." class="w-full rounded-xl bg-navy-900 border border-slate-700 focus:border-cyber-cyan focus:outline-none p-3 text-sm text-white font-sans"></textarea>
-          <div class="flex justify-end gap-2 mt-3">
-            <button onclick="toggleBulkPaste()" class="px-4 py-1.5 rounded-lg bg-slate-700 text-slate-200 text-sm">ปิด</button>
-            <button onclick="applyBulkPaste()" class="px-4 py-1.5 rounded-lg bg-cyber-cyan text-navy-950 font-semibold text-sm hover:bg-cyan-300">นำไปใส่ทั้ง 54 ช่อง</button>
-          </div>
-        </div>
-
-        <!-- 54 Teams Grid -->
-        <div id="teams-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-          <!-- Rendered by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: GROUP STAGE (14 GROUPS) -->
-    <section id="tab-2" class="tab-panel hidden space-y-6">
-      <div class="bg-navy-800/80 border border-cyan-500/30 rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-          <div>
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-cyber-cyan">02.</span> รอบแบ่งกลุ่ม (54 ทีม → 14 สาย)
-            </h2>
-            <p class="text-sm text-slate-400 mt-1">
-              เลือก <span class="text-cyber-cyan font-semibold">อันดับ 1 และ 2</span> เข้ารอบน็อกเอาต์ 32 ทีมทันที (28 ทีม) •
-              <span class="text-cyber-orange font-semibold">อันดับ 3 และ 4</span> ลงไปเล่นรอบ Play-off (26 ทีม)
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="randomizeGroups()" class="px-3.5 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 border border-cyan-500/40 text-cyan-200 text-sm font-medium transition">
-              🎲 สุ่มสายใหม่
-            </button>
-            <button onclick="simulateGroupStage()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-sm font-semibold shadow-lg transition">
-              ⚡ จัดอันดับอัตโนมัติ (จำลองผล)
-            </button>
-            <button onclick="switchTab(3)" class="px-4 py-2 rounded-xl bg-cyber-cyan text-navy-950 hover:bg-cyan-300 text-sm font-bold transition">
-              ไปรอบ Play-off ➜
-            </button>
-          </div>
-        </div>
-
-        <div class="mb-4">
-          <h3 class="text-sm font-semibold text-cyber-cyan uppercase tracking-wider mb-3 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-cyber-cyan"></span> สาย A – L (12 สาย • สายละ 4 ทีม = 48 ทีม)
-          </h3>
-          <div id="groups-4-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
-        </div>
-
-        <div class="mt-8">
-          <h3 class="text-sm font-semibold text-cyber-orange uppercase tracking-wider mb-3 flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-cyber-orange"></span> สาย M – N (2 สาย • สายละ 3 ทีม = 6 ทีม)
-          </h3>
-          <div id="groups-3-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: PLAY-OFF (26 -> 8 -> 4) -->
-    <section id="tab-3" class="tab-panel hidden space-y-6">
-      <div class="bg-navy-800/80 border border-orange-500/30 rounded-2xl p-5 sm:p-6 glow-orange">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-          <div>
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-cyber-orange">03.</span> รอบ Play-off (26 ทีม → 8 สาย → 8 ทีม → 4 ทีมสุดท้าย)
-            </h2>
-            <p class="text-sm text-slate-400 mt-1">
-              ดึง 26 ทีม (อันดับ 3 และ 4 จากรอบแรก) มาจัดเป็น 8 สาย คัดเฉพาะ <span class="text-cyber-cyan font-semibold">แชมป์สาย (อันดับ 1)</span> ไปแข่งน็อกเอาต์ชิงตั๋ว 4 ใบสุดท้าย
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="randomizePlayoffGroups()" class="px-3.5 py-2 rounded-xl bg-navy-700 hover:bg-navy-600 border border-orange-500/40 text-orange-200 text-sm font-medium transition">
-              🎲 สุ่มจัดสาย Play-off
-            </button>
-            <button onclick="simulatePlayoff()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-sm font-semibold shadow-lg transition">
-              ⚡ จำลองผล Play-off ทั้งหมด
-            </button>
-            <button onclick="switchTab(4)" class="px-4 py-2 rounded-xl bg-cyber-cyan text-navy-950 hover:bg-cyan-300 text-sm font-bold transition">
-              ไปรอบ 32 ทีม ➜
-            </button>
-          </div>
-        </div>
-
-        <div id="playoff-empty-warning" class="hidden mb-6 p-4 rounded-xl bg-orange-950/60 border border-orange-500/50 text-orange-200 text-sm">
-          ⚠️ ยังมีทีมในรอบแบ่งกลุ่มที่ยังไม่ได้จัดอันดับครบทั้ง 14 สาย (ได้มาแล้ว <span id="po-current-count" class="font-bold">0</span>/26 ทีม) กรุณาจัดอันดับในแท็บที่ 2 หรือกดปุ่มจำลองผล
-        </div>
-
-        <!-- 8 Playoff Groups -->
-        <h3 class="text-sm font-semibold text-orange-300 uppercase tracking-wider mb-3">
-          รอบ Play-off แบ่งกลุ่ม (เลือกแชมป์สายอันดับ 1 จำนวน 8 ทีม)
-        </h3>
-        <div id="playoff-groups-container" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 mb-8"></div>
-
-        <!-- Final Play-off Qualification (8 -> 4) -->
-        <div class="pt-6 border-t border-slate-700/80">
-          <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
-            <span class="text-cyber-cyan">⚡</span> รอบชิงตั๋ว Play-off (8 ทีม → 4 ทีมสุดท้าย)
-          </h3>
-          <p class="text-xs text-slate-400 mb-4">คลิกเลือกผู้ชนะในแต่ละคู่ เพื่อส่ง 4 ทีมสุดท้ายเข้าสู่รอบน็อกเอาต์ 32 ทีม</p>
-          <div id="playoff-finals-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: KNOCKOUT 32 TEAMS -->
-    <section id="tab-4" class="tab-panel hidden space-y-6">
-      <div class="bg-navy-800/80 border border-cyan-500/30 rounded-2xl p-5 sm:p-6">
-        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
-          <div>
-            <h2 class="text-xl font-bold text-white flex items-center gap-2">
-              <span class="text-cyber-cyan">04.</span> รอบน็อกเอาต์ 32 ทีม (32 → 16 → 8 → 4 → ชิงชนะเลิศ)
-            </h2>
-            <p class="text-sm text-slate-400 mt-1">
-              รวม 28 ทีมจากรอบแบ่งกลุ่ม + 4 ทีมจากรอบ Play-off • คลิกที่ชื่อทีมในแต่ละคู่เพื่อเลือกผู้ชนะเข้าสู่รอบถัดไป
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="simulateKnockout()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-sm font-semibold shadow-lg transition">
-              ⚡ จำลองผลรอบน็อกเอาต์
-            </button>
-          </div>
-        </div>
-
-        <!-- Champion Banner -->
-        <div id="champion-banner" class="hidden mb-6 p-5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-orange-500/20 to-cyan-500/20 border-2 border-amber-400/70 text-center glow-orange">
-          <div class="text-xs uppercase tracking-widest text-amber-300 font-display mb-1">🏆 CHAMPION • ชนะเลิศการแข่งขันหุ่นยนต์ 54 ทีม</div>
-          <div id="champion-name" class="text-2xl sm:text-4xl font-display font-bold text-white text-glow-orange"></div>
-        </div>
-
-        <!-- Bracket Horizontal Scroll -->
-        <div class="overflow-x-auto pb-4">
-          <div id="bracket-container" class="flex gap-6 min-w-[1180px] items-stretch">
-            <!-- Rendered by JS -->
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="border-t border-slate-800/80 py-4 text-center text-xs text-slate-500 no-print">
-    ผังการแข่งขันหุ่นยนต์ 54 ทีม • Dark Tech Esports Tournament System • บันทึกข้อมูลอัตโนมัติในเบราว์เซอร์ (localStorage)
-  </footer>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-navy-900 border-glow-cyan text-cyan-100 text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50"></div>
 
   <script>
-    const STORAGE_KEY = 'robotics_tournament_54_v1';
-    const GROUP_LETTERS = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N'];
+    const STORAGE_KEY = 'robobracket_32_esports_v1';
 
-    const DEFAULT_TEAM_NAMES = [
-      'Aegis Bot', 'Apex Mecha', 'Binary Pulse', 'Chrono Drive', 'Cyber Vortex', 'Delta Gear',
-      'Echo Servo', 'Electro Nova', 'Flux Striker', 'Fusion Core', 'Gamma Spark', 'Gyro Knights',
-      'Hyperion X', 'Ion Breaker', 'Iron Falcon', 'Kinetix Lab', 'Laser Hawk', 'Logic Titan',
-      'Machina Z', 'Mecha Prime', 'Nano Viper', 'Neon Drift', 'Nexus Unit', 'Nitro Forge',
-      'Omega Zero', 'Orbitron', 'Overclock', 'Phantom Arm', 'Photon Edge', 'Pixel Torque',
-      'Plasma Jet', 'Pulse Wave', 'Quantum Ray', 'Rapid Claw', 'Robo Phoenix', 'Rover Force',
-      'Sector Nine', 'Servo King', 'Sigma Volt', 'Sonic Wheel', 'Spark Matrix', 'Steel Hydra',
-      'Sync Master', 'Tech Raptor', 'Terra Drone', 'Titan Grip', 'Turbo Byte', 'Ultra Mech',
-      'Vector One', 'Volt Surge', 'Wave Rider', 'Xeno Craft', 'Zeta Blade', 'Zero Gravity'
-    ];
-
-    let state = {
-      teams: [], // array of 54 strings
-      // 14 groups: 0..11 have 4 team indices, 12..13 have 3 team indices
-      groups: [],
-      // rankings per group: array of team indices ordered [1st, 2nd, 3rd, 4th] (or null if unset)
-      groupRankings: [],
-      // playoff 8 groups: 0..1 have 4 team indices, 2..7 have 3 team indices
-      playoffGroups: [],
-      // winner index of each of the 8 playoff groups
-      playoffGroupWinners: Array(8).fill(null),
-      // 4 final playoff matches: winner team index
-      playoffFinalWinners: Array(4).fill(null),
-      // knockout winners: r32 (16), r16 (8), r8 (4), r4 (2), final (1)
-      ko: {
-        r32: Array(16).fill(null),
-        r16: Array(8).fill(null),
-        r8: Array(4).fill(null),
-        r4: Array(2).fill(null),
-        final: [null]
+    function createDefaultState() {
+      const teams = {};
+      for (let i = 1; i <= 32; i++) {
+        const id = `T${String(i).padStart(2, '0')}`;
+        teams[id] = `ทีมหุ่นยนต์ ${String(i).padStart(2, '0')}`;
       }
-    };
+      // 8 groups in Stage 1 (A-H)
+      const s1Groups = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'].map((name, idx) => ({
+        id: name,
+        label: `สาย ${name}`,
+        members: [0, 1, 2, 3].map(k => `T${String(idx * 4 + k + 1).padStart(2, '0')}`),
+        scores: {},
+        winners: [] // max 2 team IDs
+      }));
 
-    let confirmCallback = null;
-
-    // --- Initialization ---
-    function init() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          state = JSON.parse(saved);
-        } catch (e) {
-          initDefaultState();
-        }
-      } else {
-        initDefaultState();
-      }
-      renderAll();
-      switchTab(1);
-    }
-
-    function initDefaultState() {
-      state.teams = [...DEFAULT_TEAM_NAMES];
-      assignGroupsSequential();
-      state.playoffGroups = Array.from({ length: 8 }, () => []);
-      state.playoffGroupWinners = Array(8).fill(null);
-      state.playoffFinalWinners = Array(4).fill(null);
-      resetKnockout();
-      saveState();
-    }
-
-    function assignGroupsSequential() {
-      state.groups = [];
-      let idx = 0;
-      for (let g = 0; g < 14; g++) {
-        const size = g < 12 ? 4 : 3;
-        const arr = [];
-        for (let k = 0; k < size; k++) arr.push(idx++);
-        state.groups.push(arr);
-      }
-      state.groupRankings = state.groups.map(() => []);
-    }
-
-    function resetKnockout() {
-      state.ko = {
-        r32: Array(16).fill(null),
-        r16: Array(8).fill(null),
-        r8: Array(4).fill(null),
-        r4: Array(2).fill(null),
-        final: [null]
-      };
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateStatsBar();
-    }
-
-    function showToast(msg, type = 'cyan') {
-      const toast = document.getElementById('toast');
-      const content = document.getElementById('toast-content');
-      const icon = document.getElementById('toast-icon');
-      const message = document.getElementById('toast-message');
-      message.textContent = msg;
-      if (type === 'orange') {
-        content.className = 'px-5 py-3 rounded-xl border border-orange-500/60 font-medium shadow-2xl flex items-center gap-2.5 bg-navy-800/95 text-orange-200';
-        icon.textContent = '⚡';
-      } else {
-        content.className = 'px-5 py-3 rounded-xl border border-cyan-500/60 font-medium shadow-2xl flex items-center gap-2.5 bg-navy-800/95 text-cyan-200';
-        icon.textContent = '✅';
-      }
-      toast.classList.remove('hidden');
-      setTimeout(() => {
-        toast.classList.remove('translate-y-4', 'opacity-0');
-      }, 10);
-      setTimeout(() => {
-        toast.classList.add('translate-y-4', 'opacity-0');
-        setTimeout(() => toast.classList.add('hidden'), 300);
-      }, 2400);
-    }
-
-    function openConfirmModal(title, desc, onOk) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-desc').textContent = desc;
-      confirmCallback = onOk;
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.getElementById('confirm-ok-btn').onclick = () => {
-        closeConfirmModal();
-        if (confirmCallback) confirmCallback();
-      };
-    }
-
-    function closeConfirmModal() {
-      const modal = document.getElementById('confirm-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function confirmResetAll() {
-      openConfirmModal(
-        'รีเซ็ตข้อมูลทั้งหมด',
-        'ต้องการล้างผลการแข่งขันและรีเซ็ตรายชื่อทีมทั้ง 54 ทีมกลับเป็นค่าเริ่มต้นหรือไม่?',
-        () => {
-          localStorage.removeItem(STORAGE_KEY);
-          initDefaultState();
-          renderAll();
-          showToast('รีเซ็ตข้อมูลเรียบร้อยแล้ว', 'orange');
-        }
-      );
-    }
-
-    function printSummary() {
-      window.print();
-    }
-
-    function switchTab(tabNum) {
-      for (let i = 1; i <= 4; i++) {
-        const panel = document.getElementById(`tab-${i}`);
-        const btn = document.getElementById(`tab-btn-${i}`);
-        if (i === tabNum) {
-          panel.classList.remove('hidden');
-          btn.className = 'tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-x border-cyber-cyan/60 bg-navy-800 text-cyber-cyan transition whitespace-nowrap flex items-center gap-2';
-        } else {
-          panel.classList.add('hidden');
-          btn.className = 'tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-t border-x border-transparent bg-navy-950/60 text-slate-400 hover:text-slate-200 transition whitespace-nowrap flex items-center gap-2';
-        }
-      }
-      if (tabNum === 3) {
-        syncPlayoffPool();
-        renderPlayoffTab();
-      } else if (tabNum === 4) {
-        renderKnockoutBracket();
-      }
-    }
-
-    function shuffle(array) {
-      const a = [...array];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    // --- Tab 1: Teams ---
-    function renderTeamsGrid() {
-      const grid = document.getElementById('teams-grid');
-      grid.innerHTML = state.teams.map((name, i) => `
-        <div class="flex items-center gap-2 bg-navy-900/90 border border-slate-700/80 focus-within:border-cyber-cyan rounded-xl px-3 py-2 transition">
-          <span class="text-xs font-display font-bold text-cyber-cyan/80 w-7 shrink-0">#${String(i + 1).padStart(2, '0')}</span>
-          <input
-            type="text"
-            value="${escapeHtml(name)}"
-            oninput="updateTeamName(${i}, this.value)"
-            class="w-full bg-transparent text-sm text-white focus:outline-none placeholder-slate-500"
-            placeholder="ชื่อทีมที่ ${i + 1}"
-          />
-        </div>
-      `).join('');
-    }
-
-    function updateTeamName(index, value) {
-      state.teams[index] = value;
-      saveState();
-    }
-
-    function toggleBulkPaste() {
-      const el = document.getElementById('bulk-paste-panel');
-      el.classList.toggle('hidden');
-    }
-
-    function applyBulkPaste() {
-      const raw = document.getElementById('bulk-paste-textarea').value;
-      const lines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-      if (lines.length === 0) return;
-      for (let i = 0; i < 54; i++) {
-        if (lines[i]) state.teams[i] = lines[i];
-      }
-      saveState();
-      renderAll();
-      toggleBulkPaste();
-      showToast(`นำเข้ารายชื่อ ${Math.min(lines.length, 54)} ทีมเรียบร้อย`);
-    }
-
-    function randomizeGroups() {
-      const indices = shuffle(Array.from({ length: 54 }, (_, i) => i));
-      state.groups = [];
-      let cursor = 0;
-      for (let g = 0; g < 14; g++) {
-        const size = g < 12 ? 4 : 3;
-        state.groups.push(indices.slice(cursor, cursor + size));
-        cursor += size;
-      }
-      state.groupRankings = state.groups.map(() => []);
-      state.playoffGroups = Array.from({ length: 8 }, () => []);
-      state.playoffGroupWinners = Array(8).fill(null);
-      state.playoffFinalWinners = Array(4).fill(null);
-      resetKnockout();
-      saveState();
-      renderAll();
-      showToast('สุ่มจัดสายรอบแบ่งกลุ่มทั้ง 14 สายเรียบร้อย');
-    }
-
-    // --- Tab 2: Group Stage ---
-    function getAutoQualifiedTeams() {
-      const list = [];
-      for (let g = 0; g < 14; g++) {
-        const r = state.groupRankings[g] || [];
-        if (r[0] !== undefined && r[0] !== null) list.push(r[0]);
-        if (r[1] !== undefined && r[1] !== null) list.push(r[1]);
-      }
-      return list;
-    }
-
-    function getPlayoffPoolTeams() {
-      const list = [];
-      for (let g = 0; g < 14; g++) {
-        const size = state.groups[g].length;
-        const r = state.groupRankings[g] || [];
-        if (r[2] !== undefined && r[2] !== null) list.push(r[2]);
-        if (size === 4 && r[3] !== undefined && r[3] !== null) list.push(r[3]);
-      }
-      return list;
-    }
-
-    function renderGroupStage() {
-      const c4 = document.getElementById('groups-4-container');
-      const c3 = document.getElementById('groups-3-container');
-      c4.innerHTML = '';
-      c3.innerHTML = '';
-
-      for (let g = 0; g < 14; g++) {
-        const letter = GROUP_LETTERS[g];
-        const members = state.groups[g];
-        const ranking = state.groupRankings[g] || [];
-        const card = document.createElement('div');
-        card.className = 'bg-navy-900/90 border border-slate-700/80 rounded-2xl p-4 flex flex-col gap-2.5 print-panel';
-
-        const headerHtml = `
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-1">
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-lg bg-cyan-950 border border-cyber-cyan/40 text-cyber-cyan font-display font-bold text-sm">สาย ${letter}</span>
-              <span class="text-xs text-slate-400">${members.length} ทีม</span>
-            </div>
-            <button onclick="clearGroupRanking(${g})" class="text-[11px] text-slate-500 hover:text-orange-400 transition no-print">ล้างอันดับ</button>
-          </div>
-        `;
-
-        const rowsHtml = members.map(teamIdx => {
-          const rankPos = ranking.indexOf(teamIdx); // 0,1,2,3 or -1
-          let badgeClass = 'bg-navy-800 border-slate-700 text-slate-300';
-          let rowBorder = 'border-slate-800 hover:border-slate-600';
-          let statusTag = '';
-
-          if (rankPos === 0 || rankPos === 1) {
-            badgeClass = 'bg-cyber-cyan text-navy-950 font-bold border-cyber-cyan';
-            rowBorder = 'border-cyber-cyan/50 bg-cyan-950/25';
-            statusTag = `<span class="text-[10px] text-cyber-cyan font-medium">เข้ารอบ 32</span>`;
-          } else if (rankPos === 2 || rankPos === 3) {
-            badgeClass = 'bg-cyber-orange text-navy-950 font-bold border-cyber-orange';
-            rowBorder = 'border-cyber-orange/50 bg-orange-950/20';
-            statusTag = `<span class="text-[10px] text-cyber-orange font-medium">Play-off</span>`;
-          }
-
-          return `
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${rowBorder} transition">
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="w-6 h-6 rounded-md border flex items-center justify-center text-xs font-display shrink-0 ${badgeClass}">
-                  ${rankPos >= 0 ? rankPos + 1 : '-'}
-                </span>
-                <div class="truncate">
-                  <div class="text-sm text-white font-medium truncate">${escapeHtml(state.teams[teamIdx] || `Team ${teamIdx+1}`)}</div>
-                  ${statusTag}
-                </div>
-              </div>
-              <div class="flex items-center gap-1 shrink-0 no-print">
-                ${Array.from({ length: members.length }, (_, r) => `
-                  <button
-                    onclick="setTeamRank(${g}, ${teamIdx}, ${r})"
-                    title="กำหนดอันดับ ${r + 1}"
-                    class="w-6 h-6 rounded text-[11px] font-display font-bold transition ${rankPos === r
-                      ? (r < 2 ? 'bg-cyber-cyan text-navy-950' : 'bg-cyber-orange text-navy-950')
-                      : 'bg-navy-800 text-slate-400 hover:bg-slate-700 hover:text-white'}"
-                  >${r + 1}</button>
-                `).join('')}
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        card.innerHTML = headerHtml + rowsHtml;
-        if (g < 12) c4.appendChild(card);
-        else c3.appendChild(card);
-      }
-    }
-
-    function setTeamRank(groupIdx, teamIdx, rankIndex) {
-      if (!state.groupRankings[groupIdx]) state.groupRankings[groupIdx] = [];
-      const arr = state.groupRankings[groupIdx];
-      // remove team from previous rank
-      const existingPos = arr.indexOf(teamIdx);
-      if (existingPos !== -1) arr[existingPos] = null;
-      // place team in target rank
-      arr[rankIndex] = teamIdx;
-      state.playoffGroupWinners = Array(8).fill(null);
-      state.playoffFinalWinners = Array(4).fill(null);
-      resetKnockout();
-      saveState();
-      renderGroupStage();
-    }
-
-    function clearGroupRanking(groupIdx) {
-      state.groupRankings[groupIdx] = [];
-      state.playoffGroupWinners = Array(8).fill(null);
-      state.playoffFinalWinners = Array(4).fill(null);
-      resetKnockout();
-      saveState();
-      renderGroupStage();
-    }
-
-    function simulateGroupStage() {
-      for (let g = 0; g < 14; g++) {
-        state.groupRankings[g] = shuffle(state.groups[g]);
-      }
-      state.playoffGroups = Array.from({ length: 8 }, () => []);
-      state.playoffGroupWinners = Array(8).fill(null);
-      state.playoffFinalWinners = Array(4).fill(null);
-      resetKnockout();
-      saveState();
-      renderGroupStage();
-      showToast('จำลองผลจัดอันดับครบทั้ง 14 สายแล้ว', 'orange');
-    }
-
-    // --- Tab 3: Play-off (26 -> 8 -> 4) ---
-    function syncPlayoffPool() {
-      const pool = getPlayoffPoolTeams();
-      const totalAssigned = state.playoffGroups.reduce((acc, g) => acc + g.length, 0);
-      if (pool.length === 26 && totalAssigned !== 26) {
-        distributePlayoffGroups(pool);
-      }
-    }
-
-    function distributePlayoffGroups(pool) {
-      state.playoffGroups = [];
-      let cursor = 0;
-      for (let i = 0; i < 8; i++) {
-        const size = i < 2 ? 4 : 3; // PO-1, PO-2 = 4 teams; PO-3..PO-8 = 3 teams
-        state.playoffGroups.push(pool.slice(cursor, cursor + size));
-        cursor += size;
-      }
-      state.playoffGroupWinners = Array(8).fill(null);
-      state.playoffFinalWinners = Array(4).fill(null);
-      resetKnockout();
-      saveState();
-    }
-
-    function randomizePlayoffGroups() {
-      const pool = getPlayoffPoolTeams();
-      if (pool.length !== 26) {
-        showToast(`ต้องมีทีมจากรอบแรกครบ 26 ทีม (ขณะนี้มี ${pool.length} ทีม)`, 'orange');
-        return;
-      }
-      distributePlayoffGroups(shuffle(pool));
-      renderPlayoffTab();
-      showToast('สุ่มจัดสาย Play-off ทั้ง 8 สายเรียบร้อย');
-    }
-
-    function renderPlayoffTab() {
-      const pool = getPlayoffPoolTeams();
-      const warn = document.getElementById('playoff-empty-warning');
-      const countEl = document.getElementById('po-current-count');
-      countEl.textContent = pool.length;
-      if (pool.length < 26) warn.classList.remove('hidden');
-      else warn.classList.add('hidden');
-
-      const groupsContainer = document.getElementById('playoff-groups-container');
-      groupsContainer.innerHTML = '';
-
-      for (let i = 0; i < 8; i++) {
-        const members = state.playoffGroups[i] || [];
-        const winner = state.playoffGroupWinners[i];
-        const card = document.createElement('div');
-        card.className = 'bg-navy-900/90 border border-orange-500/30 rounded-2xl p-4 flex flex-col gap-2 print-panel';
-        card.innerHTML = `
-          <div class="flex items-center justify-between border-b border-slate-800 pb-2 mb-1">
-            <span class="px-2 py-0.5 rounded bg-orange-950 border border-cyber-orange/50 text-cyber-orange font-display font-bold text-xs">PO-${i + 1}</span>
-            <span class="text-[11px] text-slate-400">${i < 2 ? '4 ทีม' : '3 ทีม'}</span>
-          </div>
-          ${members.length === 0 ? `<div class="text-xs text-slate-500 py-4 text-center">รอทีมจากรอบแบ่งกลุ่ม</div>` :
-            members.map(teamIdx => {
-              const isWin = winner === teamIdx;
-              return `
-                <button onclick="selectPlayoffGroupWinner(${i}, ${teamIdx})"
-                  class="w-full text-left px-3 py-2 rounded-xl border text-sm flex items-center justify-between transition ${isWin
-                    ? 'bg-cyan-950/60 border-cyber-cyan text-white font-semibold glow-cyan'
-                    : 'bg-navy-800 border-slate-700 text-slate-300 hover:border-orange-400'}">
-                  <span class="truncate">${escapeHtml(state.teams[teamIdx] || `Team ${teamIdx+1}`)}</span>
-                  ${isWin ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-cyber-cyan text-navy-950 font-bold shrink-0">แชมป์</span>' : ''}
-                </button>
-              `;
-            }).join('')
-          }
-        `;
-        groupsContainer.appendChild(card);
-      }
-
-      // Render 4 final playoff matches: (0 vs 1), (2 vs 3), (4 vs 5), (6 vs 7)
-      const finalsContainer = document.getElementById('playoff-finals-container');
-      finalsContainer.innerHTML = '';
-      for (let m = 0; m < 4; m++) {
-        const gA = m * 2;
-        const gB = m * 2 + 1;
-        const tA = state.playoffGroupWinners[gA];
-        const tB = state.playoffGroupWinners[gB];
-        const win = state.playoffFinalWinners[m];
-
-        const box = document.createElement('div');
-        box.className = 'bg-navy-900/90 border border-cyan-500/30 rounded-2xl p-4 print-panel';
-        box.innerHTML = `
-          <div class="text-xs font-display font-bold text-cyan-300 mb-2.5 flex justify-between">
-            <span>คู่ชิงตั๋วที่ ${m + 1} (PO-${gA + 1} vs PO-${gB + 1})</span>
-            <span class="text-slate-400">ผู้ชนะเข้ารอบ 32 ทีม</span>
-          </div>
-          <div class="flex flex-col gap-2">
-            <button onclick="selectPlayoffFinalWinner(${m}, ${tA !== null ? tA : 'null'})" ${tA === null ? 'disabled' : ''}
-              class="px-3 py-2.5 rounded-xl border text-sm flex items-center justify-between transition ${win === tA && tA !== null
-                ? 'bg-cyan-950/70 border-cyber-cyan text-white font-semibold glow-cyan'
-                : 'bg-navy-800 border-slate-700 text-slate-300 hover:border-cyan-400 disabled:opacity-40'}">
-              <span class="truncate">${tA !== null ? escapeHtml(state.teams[tA]) : `รอแชมป์สาย PO-${gA + 1}`}</span>
-              ${win === tA && tA !== null ? '<span class="text-xs text-cyber-cyan font-bold">✓ เข้ารอบ</span>' : ''}
-            </button>
-            <button onclick="selectPlayoffFinalWinner(${m}, ${tB !== null ? tB : 'null'})" ${tB === null ? 'disabled' : ''}
-              class="px-3 py-2.5 rounded-xl border text-sm flex items-center justify-between transition ${win === tB && tB !== null
-                ? 'bg-cyan-950/70 border-cyber-cyan text-white font-semibold glow-cyan'
-                : 'bg-navy-800 border-slate-700 text-slate-300 hover:border-cyan-400 disabled:opacity-40'}">
-              <span class="truncate">${tB !== null ? escapeHtml(state.teams[tB]) : `รอแชมป์สาย PO-${gB + 1}`}</span>
-              ${win === tB && tB !== null ? '<span class="text-xs text-cyber-cyan font-bold">✓ เข้ารอบ</span>' : ''}
-            </button>
-          </div>
-        `;
-        finalsContainer.appendChild(box);
-      }
-    }
-
-    function selectPlayoffGroupWinner(poIdx, teamIdx) {
-      state.playoffGroupWinners[poIdx] = teamIdx;
-      const matchIdx = Math.floor(poIdx / 2);
-      state.playoffFinalWinners[matchIdx] = null;
-      resetKnockout();
-      saveState();
-      renderPlayoffTab();
-    }
-
-    function selectPlayoffFinalWinner(matchIdx, teamIdx) {
-      if (teamIdx === null) return;
-      state.playoffFinalWinners[matchIdx] = teamIdx;
-      resetKnockout();
-      saveState();
-      renderPlayoffTab();
-    }
-
-    function simulatePlayoff() {
-      const pool = getPlayoffPoolTeams();
-      if (pool.length !== 26) {
-        showToast('กรุณาจัดอันดับรอบแบ่งกลุ่มให้ครบ 14 สายก่อน', 'orange');
-        return;
-      }
-      if (state.playoffGroups.reduce((a, b) => a + b.length, 0) !== 26) {
-        distributePlayoffGroups(shuffle(pool));
-      }
-      for (let i = 0; i < 8; i++) {
-        const g = state.playoffGroups[i];
-        state.playoffGroupWinners[i] = g[Math.floor(Math.random() * g.length)];
-      }
-      for (let m = 0; m < 4; m++) {
-        const tA = state.playoffGroupWinners[m * 2];
-        const tB = state.playoffGroupWinners[m * 2 + 1];
-        state.playoffFinalWinners[m] = Math.random() < 0.5 ? tA : tB;
-      }
-      resetKnockout();
-      saveState();
-      renderPlayoffTab();
-      showToast('จำลองผล Play-off และคัด 4 ทีมสุดท้ายเรียบร้อย', 'orange');
-    }
-
-    // --- Tab 4: Knockout 32 ---
-    function getKnockout32Seeds() {
-      const auto28 = getAutoQualifiedTeams();
-      const po4 = state.playoffFinalWinners.filter(t => t !== null);
-      const list = [...auto28, ...po4];
-      while (list.length < 32) list.push(null);
-      return list.slice(0, 32);
-    }
-
-    function renderKnockoutBracket() {
-      const seeds = getKnockout32Seeds();
-      const container = document.getElementById('bracket-container');
-      const rounds = [
-        { key: 'r32', title: 'รอบ 32 ทีม', count: 16, inputs: seeds },
-        { key: 'r16', title: 'รอบ 16 ทีม', count: 8, inputs: state.ko.r32 },
-        { key: 'r8', title: 'รอบ 8 ทีม', count: 4, inputs: state.ko.r16 },
-        { key: 'r4', title: 'รอบรองชนะเลิศ', count: 2, inputs: state.ko.r8 },
-        { key: 'final', title: 'รอบชิงชนะเลิศ', count: 1, inputs: state.ko.r4 }
+      // 4 groups in Stage 2 (I-L)
+      const s2Groups = [
+        { id: 'I', label: 'สาย I (A + B)', sources: ['A', 'B'], scores: {}, winners: [] },
+        { id: 'J', label: 'สาย J (C + D)', sources: ['C', 'D'], scores: {}, winners: [] },
+        { id: 'K', label: 'สาย K (E + F)', sources: ['E', 'F'], scores: {}, winners: [] },
+        { id: 'L', label: 'สาย L (G + H)', sources: ['G', 'H'], scores: {}, winners: [] },
       ];
 
-      container.innerHTML = '';
+      // 2 groups in Stage 3 (M-N)
+      const s3Groups = [
+        { id: 'M', label: 'สาย M (I + J)', sources: ['I', 'J'], scores: {}, winners: [] },
+        { id: 'N', label: 'สาย N (K + L)', sources: ['K', 'L'], scores: {}, winners: [] },
+      ];
 
-      rounds.forEach((round) => {
-        const col = document.createElement('div');
-        col.className = 'flex-1 min-w-[210px] flex flex-col';
-        col.innerHTML = `
-          <div class="text-center py-2 mb-3 rounded-xl bg-navy-900 border border-cyan-500/30 font-display font-bold text-xs text-cyan-300 uppercase tracking-wider">
-            ${round.title}
-          </div>
-          <div class="flex-1 flex flex-col justify-around gap-2.5">
-            ${Array.from({ length: round.count }, (_, m) => {
-              const tA = round.inputs[m * 2];
-              const tB = round.inputs[m * 2 + 1];
-              const win = state.ko[round.key][m];
-              return `
-                <div class="bg-navy-900/95 border ${round.key === 'final' ? 'border-amber-400/70 glow-orange' : 'border-slate-700/90'} rounded-xl p-1.5 flex flex-col gap-1">
-                  <button onclick="selectKoWinner('${round.key}', ${m}, ${tA !== null ? tA : 'null'})" ${tA === null ? 'disabled' : ''}
-                    class="px-2.5 py-1.5 rounded-lg text-xs text-left flex items-center justify-between gap-1 transition ${win === tA && tA !== null
-                      ? 'bg-cyber-cyan text-navy-950 font-bold'
-                      : 'bg-navy-800 text-slate-200 hover:bg-slate-700 disabled:text-slate-600'}">
-                    <span class="truncate">${tA !== null ? escapeHtml(state.teams[tA]) : 'รอทีม...'}</span>
-                    ${win === tA && tA !== null ? '<span>✓</span>' : ''}
-                  </button>
-                  <button onclick="selectKoWinner('${round.key}', ${m}, ${tB !== null ? tB : 'null'})" ${tB === null ? 'disabled' : ''}
-                    class="px-2.5 py-1.5 rounded-lg text-xs text-left flex items-center justify-between gap-1 transition ${win === tB && tB !== null
-                      ? 'bg-cyber-cyan text-navy-950 font-bold'
-                      : 'bg-navy-800 text-slate-200 hover:bg-slate-700 disabled:text-slate-600'}">
-                    <span class="truncate">${tB !== null ? escapeHtml(state.teams[tB]) : 'รอทีม...'}</span>
-                    ${win === tB && tB !== null ? '<span>✓</span>' : ''}
-                  </button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        `;
-        container.appendChild(col);
-      });
+      // 1 group in Stage 4 (Final 4)
+      const s4Groups = [
+        { id: 'FINAL', label: 'รอบชิงชนะเลิศ 4 ทีม (M + N)', sources: ['M', 'N'], scores: {}, winners: [] }
+      ];
 
-      const champ = state.ko.final[0];
-      const banner = document.getElementById('champion-banner');
-      if (champ !== null) {
-        banner.classList.remove('hidden');
-        document.getElementById('champion-name').textContent = state.teams[champ];
-      } else {
-        banner.classList.add('hidden');
-      }
+      return { teams, s1Groups, s2Groups, s3Groups, s4Groups };
     }
 
-    function selectKoWinner(roundKey, matchIdx, teamIdx) {
-      if (teamIdx === null) return;
-      state.ko[roundKey][matchIdx] = teamIdx;
-      const order = ['r32', 'r16', 'r8', 'r4', 'final'];
-      const curPos = order.indexOf(roundKey);
-      for (let i = curPos + 1; i < order.length; i++) {
-        state.ko[order[i]] = state.ko[order[i]].map(() => null);
-      }
-      saveState();
-      renderKnockoutBracket();
-    }
-
-    function simulateKnockout() {
-      const seeds = getKnockout32Seeds();
-      if (seeds.includes(null)) {
-        showToast('กรุณาคัดทีมให้ครบ 32 ทีมก่อนจำลองรอบน็อกเอาต์', 'orange');
-        return;
-      }
-      const order = ['r32', 'r16', 'r8', 'r4', 'final'];
-      let prev = seeds;
-      order.forEach(key => {
-        const len = state.ko[key].length;
-        for (let m = 0; m < len; m++) {
-          state.ko[key][m] = Math.random() < 0.5 ? prev[m * 2] : prev[m * 2 + 1];
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.teams && parsed.s1Groups && parsed.s2Groups && parsed.s3Groups && parsed.s4Groups) {
+            return parsed;
+          }
         }
-        prev = state.ko[key];
-      });
-      saveState();
-      renderKnockoutBracket();
-      showToast('จำลองผลการแข่งขันถึงรอบชิงชนะเลิศเรียบร้อย! 🏆');
+      } catch (_) {}
+      return createDefaultState();
     }
 
-    // --- Stats & Helpers ---
-    function updateStatsBar() {
-      const auto = getAutoQualifiedTeams().length;
-      const pool = getPlayoffPoolTeams().length;
-      const po8 = state.playoffGroupWinners.filter(x => x !== null).length;
-      const po4 = state.playoffFinalWinners.filter(x => x !== null).length;
+    let state = loadState();
+    let currentStage = 1;
 
-      document.getElementById('stat-auto').textContent = `${auto} / 28`;
-      document.getElementById('stat-po-pool').textContent = `${pool} / 26`;
-      document.getElementById('stat-po-8').textContent = `${po8} / 8`;
-      document.getElementById('stat-po-4').textContent = `${po4} / 4`;
-      document.getElementById('stat-ko-ready').textContent = `${auto + po4} / 32`;
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
     }
 
-    function renderAll() {
-      renderTeamsGrid();
-      renderGroupStage();
-      renderPlayoffTab();
-      renderKnockoutBracket();
-      updateStatsBar();
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.opacity = '1';
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.opacity = '0'; }, 2400);
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     }
 
-    window.addEventListener('DOMContentLoaded', init);
+    // Derive members for Stage 2, 3, 4 dynamically from previous stage winners (auto-sync!)
+    function getGroupMembers(stage, group) {
+      if (stage === 1) return group.members;
+      let prevGroups = [];
+      if (stage === 2) prevGroups = state.s1Groups;
+      if (stage === 3) prevGroups = state.s2Groups;
+      if (stage === 4) prevGroups = state.s3Groups;
+
+      const members = [];
+      group.sources.forEach(srcId => {
+        const srcGroup = prevGroups.find(g => g.id === srcId);
+        if (!srcGroup) return;
+        for (let k = 0; k < 2; k++) {
+          members.push(srcGroup.winners[k] || null);
+        }
+      });
+      return members;
+    }
+
+    function sanitizeDownstream() {
+      // Ensure winners in Stage 2, 3, 4 still exist in their current derived members
+      [2, 3, 4].forEach(stage => {
+        const list = stage === 2 ? state.s2Groups : stage === 3 ? state.s3Groups : state.s4Groups;
+        list.forEach(g => {
+          const validMembers = new Set(getGroupMembers(stage, g).filter(Boolean));
+          g.winners = g.winners.filter(id => validMembers.has(id));
+        });
+      });
+    }
+
+    function toggleWinner(stage, groupId, teamId) {
+      if (!teamId) return;
+      const list = getStageGroups(stage);
+      const group = list.find(g => g.id === groupId);
+      if (!group) return;
+
+      const idx = group.winners.indexOf(teamId);
+      if (idx >= 0) {
+        group.winners.splice(idx, 1);
+      } else {
+        if (stage === 4) {
+          // Final 4: allow ranking up to 4
+          if (group.winners.length < 4) group.winners.push(teamId);
+        } else {
+          if (group.winners.length >= 2) {
+            group.winners.shift(); // Replace oldest selection so user can pick quickly
+          }
+          group.winners.push(teamId);
+        }
+      }
+      sanitizeDownstream();
+      saveState();
+      renderAll();
+    }
+
+    function getStageGroups(stage) {
+      if (stage === 1) return state.s1Groups;
+      if (stage === 2) return state.s2Groups;
+      if (stage === 3) return state.s3Groups;
+      return state.s4Groups;
+    }
+
+    function simulateGroup(stage, group) {
+      const members = getGroupMembers(stage, group).filter(Boolean);
+      if (members.length === 0) return false;
+      members.forEach(id => {
+        group.scores[id] = Math.floor(Math.random() * 61) + 40; // 40–100 pts
+      });
+      const sorted = members.slice().sort((a, b) => (group.scores[b] || 0) - (group.scores[a] || 0));
+      group.winners = stage === 4 ? sorted.slice(0, 4) : sorted.slice(0, 2);
+      return true;
+    }
+
+    function simulateStage(stage) {
+      const groups = getStageGroups(stage);
+      let any = false;
+      groups.forEach(g => {
+        if (simulateGroup(stage, g)) any = true;
+      });
+      sanitizeDownstream();
+      saveState();
+      renderAll();
+      if (any) showToast(`จำลองผลการแข่งขันขั้นตอนที่ ${stage} แล้ว`);
+      else showToast('ยังไม่มีทีมในรอบนี้ กรุณาจำลองผลรอบก่อนหน้าก่อน');
+    }
+
+    function simulateAll() {
+      [1, 2, 3, 4].forEach(st => {
+        getStageGroups(st).forEach(g => simulateGroup(st, g));
+        sanitizeDownstream();
+      });
+      saveState();
+      currentStage = 4;
+      renderAll();
+      showToast('จำลองผลการแข่งขันครบทั้ง 4 ขั้นตอนเรียบร้อย!');
+    }
+
+    function updateNavStatus() {
+      const c1 = state.s1Groups.filter(g => g.winners.length === 2).length;
+      const c2 = state.s2Groups.filter(g => g.winners.length === 2).length;
+      const c3 = state.s3Groups.filter(g => g.winners.length === 2).length;
+      const c4 = state.s4Groups[0].winners.length;
+
+      document.getElementById('statusS1').textContent = `${c1}/8 สาย`;
+      document.getElementById('statusS2').textContent = `${c2}/4 สาย`;
+      document.getElementById('statusS3').textContent = `${c3}/2 สาย`;
+      document.getElementById('statusS4').textContent = c4 === 4 ? 'ครบ 4 อันดับ' : `${c4}/4 ทีม`;
+
+      document.querySelectorAll('.stage-btn').forEach(btn => {
+        const st = parseInt(btn.dataset.stage, 10);
+        if (st === currentStage) {
+          btn.className = st === 4
+            ? 'stage-btn text-left rounded-2xl p-3 sm:p-3.5 border-glow-orange bg-navy-800/95 transition'
+            : 'stage-btn text-left rounded-2xl p-3 sm:p-3.5 border-glow-cyan bg-navy-800/95 transition';
+        } else {
+          btn.className = 'stage-btn text-left rounded-2xl p-3 sm:p-3.5 border border-cyan-400/25 bg-navy-900/80 hover:bg-navy-800/70 transition';
+        }
+      });
+
+      const meta = {
+        1: ['ขั้นตอนที่ 1: รอบ 32 ทีม (สาย A–H)', 'แบ่ง 8 สาย สายละ 4 ทีม • คัดสายละ 2 ทีมเข้ารอบ 16 ทีมอัตโนมัติ'],
+        2: ['ขั้นตอนที่ 2: รอบ 16 ทีม (สาย I–L)', 'แบ่ง 4 สาย สายละ 4 ทีม • คัดสายละ 2 ทีมเข้ารอบ 8 ทีมอัตโนมัติ'],
+        3: ['ขั้นตอนที่ 3: รอบ 8 ทีม (สาย M–N)', 'แบ่ง 2 สาย สายละ 4 ทีม • คัดสายละ 2 ทีมเข้ารอบชิงชนะเลิศ 4 ทีมสุดท้าย'],
+        4: ['ขั้นตอนที่ 4: รอบชิงชนะเลิศ (4 ทีมสุดท้าย)', 'คลิกเลือกอันดับ 1–4 หรือกด "จำลองผลรอบนี้" เพื่อสรุปผู้ชนะ']
+      };
+      document.getElementById('stageHeading').textContent = meta[currentStage][0];
+      document.getElementById('stageSubheading').textContent = meta[currentStage][1];
+    }
+
+    function renderStage() {
+      const container = document.getElementById('stageContainer');
+      const groups = getStageGroups(currentStage);
+
+      if (currentStage === 4) {
+        container.className = 'grid grid-cols-1 max-w-2xl mx-auto gap-4';
+      } else if (currentStage === 3) {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
+      } else if (currentStage === 2) {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4';
+      } else {
+        container.className = 'grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4';
+      }
+
+      container.innerHTML = groups.map(group => {
+        const members = getGroupMembers(currentStage, group);
+        const isComplete = currentStage === 4 ? group.winners.length === 4 : group.winners.length === 2;
+        const cardBorder = isComplete ? 'border-glow-orange' : 'border-glow-cyan';
+
+        const rowsHtml = members.map((teamId, idx) => {
+          if (!teamId) {
+            return `
+              <div class="flex items-center justify-between gap-2 bg-navy-950/60 border border-dashed border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-500">
+                <span>รอทีมเข้ารอบ #${idx + 1}</span>
+                <span class="font-mono">--</span>
+              </div>`;
+          }
+          const isWin = group.winners.includes(teamId);
+          const winRank = group.winners.indexOf(teamId) + 1;
+          const score = group.scores[teamId] !== undefined ? group.scores[teamId] : '';
+          const rowClass = isWin
+            ? 'bg-cyan-500/15 border border-cyan-400/70'
+            : 'bg-navy-950/90 border border-navy-700 hover:border-cyan-400/40';
+          const badgeText = currentStage === 4 ? (isWin ? `อันดับ ${winRank}` : 'จัดอันดับ') : (isWin ? 'เข้ารอบ' : 'เลือก');
+
+          return `
+            <div class="flex items-center justify-between gap-2 rounded-xl px-2.5 py-2 transition ${rowClass}">
+              <div class="min-w-0 flex-1">
+                <div class="text-[10px] font-mono text-slate-400">${teamId}</div>
+                <div class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(state.teams[teamId] || teamId)}</div>
+              </div>
+              <input
+                type="number"
+                min="0"
+                max="999"
+                placeholder="คะแนน"
+                value="${score}"
+                data-score-stage="${currentStage}"
+                data-score-group="${group.id}"
+                data-score-team="${teamId}"
+                class="w-14 bg-navy-900 border border-slate-600/80 rounded-lg px-1.5 py-1 text-center text-xs font-mono text-neon-orange focus:border-neon-orange focus:outline-none"
+              />
+              <button
+                data-win-stage="${currentStage}"
+                data-win-group="${group.id}"
+                data-win-team="${teamId}"
+                class="px-2 py-1 rounded-lg text-[11px] font-bold shrink-0 transition ${isWin ? 'qual-badge' : 'bg-navy-800 hover:bg-navy-700 text-slate-300 border border-slate-600/60'}"
+              >
+                ${badgeText}
+              </button>
+            </div>`;
+        }).join('');
+
+        return `
+          <div class="bg-navy-900/90 ${cardBorder} rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full ${isComplete ? 'bg-neon-orange' : 'bg-neon-cyan'}"></span>
+                <h3 class="text-sm font-extrabold text-white">${group.label}</h3>
+              </div>
+              <span class="text-[11px] font-mono ${isComplete ? 'text-neon-orange' : 'text-cyan-300'}">${group.winners.length}/${currentStage === 4 ? 4 : 2}</span>
+            </div>
+            <div class="space-y-2">${rowsHtml}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderPodium() {
+      const sec = document.getElementById('podiumSection');
+      const finalGroup = state.s4Groups[0];
+      const members = getGroupMembers(4, finalGroup).filter(Boolean);
+      if (currentStage === 4 || members.length > 0) {
+        sec.classList.remove('hidden');
+      } else {
+        sec.classList.add('hidden');
+        return;
+      }
+
+      const titles = ['🥇 แชมป์ (อันดับ 1)', '🥈 รองชนะเลิศอันดับ 1', '🥉 รองชนะเลิศอันดับ 2', '🏅 อันดับ 4'];
+      const displayList = finalGroup.winners.length > 0 ? finalGroup.winners : members;
+      document.getElementById('podiumGrid').innerHTML = [0, 1, 2, 3].map(i => {
+        const teamId = displayList[i];
+        const border = i === 0 ? 'border-glow-orange bg-orange-500/10' : 'border border-cyan-400/40 bg-navy-950/90';
+        return `
+          <div class="rounded-xl p-3.5 ${border}">
+            <div class="text-xs font-bold ${i === 0 ? 'text-neon-orange' : 'text-neon-cyan'}">${titles[i]}</div>
+            <div class="text-sm sm:text-base font-extrabold text-white mt-1 truncate">${teamId ? escapeHtml(state.teams[teamId] || teamId) : 'รอผลรอบชิง'}</div>
+            <div class="text-[11px] font-mono text-slate-400 mt-0.5">${teamId ? `${teamId} • คะแนน: ${finalGroup.scores[teamId] ?? '--'}` : '--'}</div>
+          </div>`;
+      }).join('');
+    }
+
+    function renderAll() {
+      updateNavStatus();
+      renderStage();
+      renderPodium();
+    }
+
+    // Event Delegation for scores & winner selection
+    document.getElementById('stageContainer').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-win-team]');
+      if (!btn) return;
+      toggleWinner(
+        parseInt(btn.dataset.winStage, 10),
+        btn.dataset.winGroup,
+        btn.dataset.winTeam
+      );
+    });
+
+    document.getElementById('stageContainer').addEventListener('change', (e) => {
+      const inp = e.target.closest('input[data-score-team]');
+      if (!inp) return;
+      const st = parseInt(inp.dataset.scoreStage, 10);
+      const group = getStageGroups(st).find(g => g.id === inp.dataset.scoreGroup);
+      if (!group) return;
+      const val = inp.value === '' ? undefined : Number(inp.value);
+      if (val === undefined) delete group.scores[inp.dataset.scoreTeam];
+      else group.scores[inp.dataset.scoreTeam] = val;
+      saveState();
+      renderPodium();
+    });
+
+    document.querySelectorAll('.stage-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentStage = parseInt(btn.dataset.stage, 10);
+        renderAll();
+      });
+    });
+
+    document.getElementById('btnSimStage').addEventListener('click', () => simulateStage(currentStage));
+    document.getElementById('btnSimAll').addEventListener('click', simulateAll);
+
+    document.getElementById('btnResetScores').addEventListener('click', () => {
+      const fresh = createDefaultState();
+      fresh.teams = state.teams; // Keep custom team names!
+      state = fresh;
+      currentStage = 1;
+      saveState();
+      renderAll();
+      showToast('ล้างผลการแข่งขันเรียบร้อยแล้ว (ยังคงชื่อทีมเดิม)');
+    });
+
+    // Bulk Edit Modal
+    const editModal = document.getElementById('editTeamsModal');
+    const closeEdit = () => { editModal.classList.add('hidden'); editModal.classList.remove('flex'); };
+
+    function getTeamPosition(teamId) {
+      for (const g of state.s1Groups) {
+        const slot = g.members.indexOf(teamId);
+        if (slot !== -1) return { groupId: g.id, slot };
+      }
+      return { groupId: 'A', slot: 0 };
+    }
+
+    function renderEditTeamsList() {
+      const listEl = document.getElementById('editTeamsList');
+      const groupOpts = state.s1Groups.map(g => g.id);
+      listEl.innerHTML = state.s1Groups.map(g => {
+        const items = g.members.map((id, slotIdx) => `
+          <div class="flex items-center gap-1.5 bg-navy-950 border border-cyan-400/25 rounded-xl px-2.5 py-1.5">
+            <span class="font-mono text-[11px] font-bold text-neon-cyan w-8 shrink-0">${id}</span>
+            <input type="text" data-edit-id="${id}" value="${escapeHtml(state.teams[id] || id)}" class="min-w-0 flex-1 bg-transparent text-xs sm:text-sm text-white focus:outline-none" />
+            <select data-move-id="${id}" class="bg-navy-900 border border-orange-400/40 rounded-lg px-1 py-0.5 text-[11px] font-mono text-neon-orange focus:outline-none">
+              ${groupOpts.map(gid => `<option value="${gid}" ${gid === g.id ? 'selected' : ''}>สาย ${gid}</option>`).join('')}
+            </select>
+          </div>`).join('');
+        return `
+          <div class="bg-navy-800/60 border border-cyan-400/30 rounded-xl p-2.5 space-y-2">
+            <div class="text-xs font-extrabold text-neon-cyan">${g.label} (${g.members.length} ทีม)</div>
+            <div class="space-y-1.5">${items}</div>
+          </div>`;
+      }).join('');
+    }
+
+    document.getElementById('btnEditAllTeams').addEventListener('click', () => {
+      renderEditTeamsList();
+      editModal.classList.remove('hidden');
+      editModal.classList.add('flex');
+    });
+
+    document.getElementById('closeEditModal').addEventListener('click', closeEdit);
+    document.getElementById('cancelEditModal').addEventListener('click', closeEdit);
+
+    document.getElementById('editTeamsList').addEventListener('change', (e) => {
+      const sel = e.target.closest('select[data-move-id]');
+      if (!sel) return;
+      const teamId = sel.dataset.moveId;
+      const targetGroupId = sel.value;
+      const fromPos = getTeamPosition(teamId);
+      if (fromPos.groupId === targetGroupId) return;
+      const fromGroup = state.s1Groups.find(g => g.id === fromPos.groupId);
+      const toGroup = state.s1Groups.find(g => g.id === targetGroupId);
+      if (!fromGroup || !toGroup) return;
+      // Swap with the last slot of target group to keep 4 teams per group cleanly
+      const swappedTeamId = toGroup.members[3];
+      toGroup.members[3] = teamId;
+      fromGroup.members[fromPos.slot] = swappedTeamId;
+      sanitizeDownstream();
+      renderEditTeamsList();
+      showToast(`สลับ ${teamId} ไป${toGroup.label} แล้ว`);
+    });
+
+    document.getElementById('btnShuffleGroups').addEventListener('click', () => {
+      const allIds = Object.keys(state.teams).sort();
+      for (let i = allIds.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [allIds[i], allIds[j]] = [allIds[j], allIds[i]];
+      }
+      state.s1Groups.forEach((g, idx) => {
+        g.members = allIds.slice(idx * 4, idx * 4 + 4);
+        g.winners = [];
+      });
+      sanitizeDownstream();
+      saveState();
+      renderEditTeamsList();
+      renderAll();
+      showToast('สุ่มจับสลากจัดตำแหน่งทั้ง 8 สายเรียบร้อยแล้ว!');
+    });
+
+    document.getElementById('inputImportTeams').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const text = String(reader.result || '').replace(/^\uFEFF/, '').trim();
+          if (file.name.toLowerCase().endsWith('.json')) {
+            const parsed = JSON.parse(text);
+            if (parsed.teams && parsed.s1Groups) {
+              state = parsed;
+            } else if (Array.isArray(parsed)) {
+              parsed.slice(0, 32).forEach((name, idx) => {
+                const id = `T${String(idx + 1).padStart(2, '0')}`;
+                if (typeof name === 'string' && name.trim()) state.teams[id] = name.trim();
+              });
+            } else {
+              throw new Error('bad json');
+            }
+          } else {
+            const lines = text.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+            lines.slice(0, 32).forEach((line, idx) => {
+              const name = line.split(',')[0].replace(/^"|"$/g, '').trim();
+              const id = `T${String(idx + 1).padStart(2, '0')}`;
+              if (name) state.teams[id] = name;
+            });
+          }
+          sanitizeDownstream();
+          saveState();
+          renderEditTeamsList();
+          renderAll();
+          showToast(`นำเข้าข้อมูลจากไฟล์ ${file.name} สำเร็จ!`);
+        } catch (_) {
+          showToast('รูปแบบไฟล์ไม่ถูกต้อง รองรับ .csv / .txt / .json');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      e.target.value = '';
+    });
+
+    document.getElementById('btnExportBackup').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `robobracket_32_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('สำรองข้อมูลไฟล์ JSON เรียบร้อยแล้ว');
+    });
+
+    document.getElementById('saveEditTeams').addEventListener('click', () => {
+      document.querySelectorAll('input[data-edit-id]').forEach(inp => {
+        const val = inp.value.trim();
+        if (val) state.teams[inp.dataset.editId] = val;
+      });
+      saveState();
+      renderAll();
+      closeEdit();
+      showToast('บันทึกและซิงค์ชื่อและตำแหน่งทั้ง 32 ทีมเรียบร้อยแล้ว');
+    });
+
+    document.getElementById('btnRestoreDefaultNames').addEventListener('click', () => {
+      for (let i = 1; i <= 32; i++) {
+        const id = `T${String(i).padStart(2, '0')}`;
+        document.querySelector(`input[data-edit-id="${id}"]`).value = `ทีมหุ่นยนต์ ${String(i).padStart(2, '0')}`;
+      }
+    });
+
+    // Init
+    renderAll();
   </script>
 </body>
 </html>
